@@ -1,0 +1,1047 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Bab 2 — Outpatient Management of the Medically Complex Patient</title>
+<style>
+  :root{
+    --navy:#0B3D6B;
+    --blue:#1D6FA3;
+    --blue-light:#E3F0FA;
+    --blue-pale:#F4F9FD;
+    --ink:#1E293B;
+    --ink-soft:#4B5A6B;
+    --line:#C9DCEC;
+    --white:#FFFFFF;
+    --accent:#E0567A;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--white);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--ink);
+  }
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px 80px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    background:linear-gradient(135deg,var(--navy) 0%, var(--blue) 100%);
+    color:var(--white);
+    padding:56px 28px 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    right:-60px;
+    top:-60px;
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.06);
+  }
+  .header-inner{
+    max-width:1180px;
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:#BFE0F5;
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:clamp(28px,4vw,42px);
+    line-height:1.18;
+    margin:0 0 14px;
+    font-weight:700;
+    max-width:760px;
+  }
+  .subtitle{
+    font-size:16px;
+    color:#D9ECF8;
+    max-width:680px;
+    line-height:1.6;
+    margin:0 0 28px;
+  }
+  .meta-row{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-size:13px;
+    color:#CFE6F6;
+  }
+  .meta-row strong{color:#fff;font-weight:700;}
+
+  .ekg{
+    width:100%;
+    height:34px;
+    margin-top:32px;
+    opacity:.55;
+  }
+
+  /* ---------- TOC ---------- */
+  .toc{
+    margin:-30px auto 50px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 18px 40px -20px rgba(11,61,107,0.25);
+    padding:26px 30px;
+    position:relative;
+    z-index:5;
+  }
+  .toc-title{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--blue);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .toc-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:8px 22px;
+  }
+  .toc-grid a{
+    color:var(--ink);
+    text-decoration:none;
+    font-size:13.5px;
+    padding:6px 0;
+    border-bottom:1px dashed transparent;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .toc-grid a:hover{border-bottom-color:var(--blue);}
+  .toc-num{
+    color:var(--blue);
+    font-weight:700;
+    font-size:12px;
+    min-width:18px;
+  }
+
+  /* ---------- CATEGORY SECTION ---------- */
+  .category{
+    margin-bottom:54px;
+  }
+  .category-head{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+  }
+  .cat-icon{
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    background:var(--navy);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .cat-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;}
+  .category-head h2{
+    font-family:Georgia,serif;
+    font-size:23px;
+    color:var(--navy);
+    margin:0;
+    font-weight:700;
+  }
+  .category-head .cat-sub{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+    gap:18px;
+  }
+  .card{
+    background:var(--blue-pale);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    display:flex;
+    flex-direction:column;
+  }
+  .card.wide{grid-column:1/-1;}
+  .card h3{
+    font-size:15.5px;
+    color:var(--navy);
+    margin:0 0 8px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--accent);
+    flex-shrink:0;
+  }
+  .card p.def{
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.55;
+    margin:0 0 12px;
+  }
+  .card ul{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+    font-size:12.8px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .card ul li{
+    position:relative;
+    padding-left:16px;
+    margin-bottom:6px;
+  }
+  .card ul li::before{
+    content:"›";
+    position:absolute;
+    left:0;
+    color:var(--blue);
+    font-weight:700;
+  }
+  .card .tag{
+    display:inline-block;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    background:var(--blue-light);
+    color:var(--blue);
+    padding:3px 9px;
+    border-radius:20px;
+    font-weight:700;
+    margin-top:auto;
+    align-self:flex-start;
+    margin-top:12px;
+  }
+  .tag.warn{background:#FDEAEE;color:#B7395A;}
+  .tag.ok{background:#E6F5EC;color:#1F8A4C;}
+
+  /* divider EKG */
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:48px 0 34px;
+  }
+  .divider svg{flex:1;height:18px;}
+  .divider svg path{stroke:var(--line);}
+
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:12px;
+    padding:30px 0 0;
+    border-top:1px solid var(--line);
+    margin-top:40px;
+  }
+  footer strong{color:var(--navy);}
+
+  @media (max-width:640px){
+    header{padding:40px 20px 50px;}
+    .toc{margin-top:-22px;padding:20px;}
+    h1{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Rangkuman Akademik · Oral Medicine</div>
+    <h1>Outpatient Management of the Medically Complex Patient</h1>
+    <p class="subtitle">Overview Bab 2 — Oral Medicine and Medically Complex Patients (Lockhart, Patton, Glick, Dubin), Edisi ke-7, 2025. Disusun sebagai rangkuman belajar pribadi.</p>
+    <div class="meta-row">
+      <span><strong>17</strong> Sub Bab</span>
+      <span><strong>Hal. 33–105</strong> buku asli</span>
+      <span>Fokus: implikasi klinis kedokteran gigi</span>
+    </div>
+    <svg class="ekg" viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <polyline points="0,20 120,20 145,5 165,35 185,20 320,20 345,8 365,32 385,20 1200,20"
+        fill="none" stroke="#ffffff" stroke-width="2"/>
+    </svg>
+  </div>
+</header>
+
+<div class="page">
+
+  <nav class="toc">
+    <div class="toc-title">Daftar Kondisi Medis</div>
+    <div class="toc-grid">
+      <a href="#hematologi"><span class="toc-num">01</span>Bleeding Disorders</a>
+      <a href="#hematologi2"><span class="toc-num">02</span>Obat Pemicu Perdarahan</a>
+      <a href="#onkologi"><span class="toc-num">03</span>Kanker &amp; Terapi Radiasi</a>
+      <a href="#onkologi2"><span class="toc-num">04</span>Kemoterapi &amp; MRONJ</a>
+      <a href="#kardio"><span class="toc-num">05</span>Gangguan Kardiovaskular</a>
+      <a href="#endokrin"><span class="toc-num">06</span>Diabetes Mellitus</a>
+      <a href="#alergi"><span class="toc-num">07</span>Alergi Obat</a>
+      <a href="#infeksi"><span class="toc-num">08</span>FUO &amp; HIV/AIDS</a>
+      <a href="#hepar"><span class="toc-num">09</span>Hati &amp; Limpa</a>
+      <a href="#neurodev"><span class="toc-num">10</span>Neurodevelopmental</a>
+      <a href="#neuro"><span class="toc-num">11</span>Gangguan Neurologis</a>
+      <a href="#ortho"><span class="toc-num">12</span>Gangguan Ortopedik</a>
+      <a href="#obgyn"><span class="toc-num">13</span>Kehamilan</a>
+      <a href="#psik"><span class="toc-num">14</span>Gangguan Psikiatri</a>
+      <a href="#renal"><span class="toc-num">15</span>Ginjal &amp; Adrenal</a>
+      <a href="#respirasi"><span class="toc-num">16</span>Penyakit Respirasi</a>
+      <a href="#hemoglobin"><span class="toc-num">17</span>Sickle Cell, Substansi, Tiroid</a>
+    </div>
+  </nav>
+
+  <!-- ================= 1. BLEEDING DISORDERS ================= -->
+  <section class="category" id="hematologi">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 2c4 6 7 9.5 7 13a7 7 0 11-14 0c0-3.5 3-7 7-13z"/></svg></div>
+      <div>
+        <h2>Gangguan Pembekuan Darah</h2>
+        <div class="cat-sub">Bleeding Disorders &amp; Coagulopathies</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card wide">
+        <h3><span class="dot"></span>Evaluasi &amp; Prinsip Umum</h3>
+        <p class="def">Riwayat medis (perdarahan pasca cabut gigi, mudah lebam, penggunaan antikoagulan) menjadi kunci membedakan kelainan bawaan vs didapat. Tes skrining: hitung platelet, PT/INR, aPTT; dikonfirmasi tes spesifik oleh hematolog.</p>
+        <ul>
+          <li>Risiko perdarahan dinilai berdasar jenis tindakan (tinggi/rendah/minimal risiko)</li>
+          <li>Gunakan anestesi infiltrasi, hindari blok saraf (risiko hematoma faring)</li>
+          <li>Hemostasis lokal rutin: tekanan, kolagen/gelatin/selulosa, asam traneksamat (TXA)</li>
+          <li>Hindari aspirin/NSAID untuk nyeri pascaoperasi — gunakan parasetamol/opioid ringan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Hemofilia A &amp; B</h3>
+        <p class="def">Defisiensi Faktor VIII (A) atau IX (B), X-linked recessive. Keparahan ditentukan kadar faktor (&lt;1% = berat).</p>
+        <ul>
+          <li>Tindakan minor umumnya aman tanpa penggantian faktor</li>
+          <li>Tindakan invasif mayor butuh konsultasi &amp; target kadar faktor 50–100%</li>
+          <li>Hindari blok saraf alveolar inferior</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>von Willebrand Disease</h3>
+        <p class="def">Kelainan perdarahan bawaan tersering (≈1% populasi), defisiensi/disfungsi vWF yang memengaruhi agregasi platelet.</p>
+        <ul>
+          <li>Tipe 1 ringan: cukup TXA untuk prosedur mukosa minor</li>
+          <li>Tipe lebih berat: butuh konsentrat vWF/DDAVP sebelum operasi</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Trombositopenia</h3>
+        <p class="def">Hitung platelet &lt;150.000/µl. Perdarahan spontan lebih mungkin pada &lt;20.000/µl, namun korelasi tidak selalu konsisten.</p>
+        <ul>
+          <li>Bedakan kronik-stabil vs baru terdiagnosis/menurun</li>
+          <li>Konsultasi dokter untuk pertimbangan transfusi platelet pra-tindakan invasif</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="category" id="hematologi2">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M12 3v6M5 9h14l-1.5 11a2 2 0 01-2 2h-7a2 2 0 01-2-2L5 9z"/></svg></div>
+      <div>
+        <h2>Obat Pemicu Perdarahan</h2>
+        <div class="cat-sub">Antiplatelet, Antikoagulan &amp; Trombolitik</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Aspirin &amp; NSAID</h3>
+        <p class="def">Aspirin: hambatan platelet ireversibel (normal kembali 7–10 hari). NSAID non-aspirin: reversibel (24–72 jam).</p>
+        <ul>
+          <li>Umumnya <strong>tidak perlu dihentikan</strong> untuk tindakan gigi rutin (AHA/ADA)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Warfarin</h3>
+        <p class="def">Digunakan pada fibrilasi atrium, katup jantung prostetik. Efek PT/INR menetap 3–4 hari pasca dosis terakhir.</p>
+        <ul>
+          <li>Lanjutkan warfarin bila INR &lt;3.0 untuk ekstraksi tunggal</li>
+          <li>Waspadai interaksi obat (metronidazole, antijamur azol)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>DOAC (Rivaroxaban, dll)</h3>
+        <p class="def">Antikoagulan oral langsung — onset/offset cepat, tanpa pemantauan rutin.</p>
+        <ul>
+          <li>Risiko rendah: tidak perlu interupsi</li>
+          <li>Risiko tinggi: lewatkan 1 dosis (konsultasi dokter)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Heparin &amp; Trombolitik</h3>
+        <p class="def">Heparin: bridging jangka pendek. Trombolitik: untuk stroke/MI akut — pasien biasanya tidak layak rawat gigi elektif.</p>
+        <ul>
+          <li>Hanya perawatan simptomatik bila pasien sedang terapi trombolitik</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 2. KANKER ================= -->
+  <section class="category" id="onkologi">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></div>
+      <div>
+        <h2>Kanker &amp; Terapi Radiasi Kepala-Leher</h2>
+        <div class="cat-sub">Cancer · Radiation Therapy</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card wide">
+        <h3><span class="dot"></span>Persiapan Sebelum RT</h3>
+        <p class="def">Evaluasi gigi-mulut menyeluruh diperlukan sebelum radioterapi (RT) kepala-leher karena risiko osteoradionekrosis (ORN) jangka panjang.</p>
+        <ul>
+          <li>Ekstraksi gigi prognosis buruk minimal 2 minggu sebelum RT</li>
+          <li>Gigi dengan poket &gt;6mm/keterlibatan furkasi → pertimbangkan ekstraksi, khususnya gigi posterior mandibula di area dosis tinggi</li>
+          <li>Fabrikasi stent radiasi untuk mengurangi dosis ke struktur oral</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Mukositis Oral</h3>
+        <p class="def">Inflamasi/ulserasi mukosa akibat RT atau kemoterapi, dapat berlangsung berminggu-minggu.</p>
+        <ul>
+          <li>Pencegahan: kumur saline 0.9%, hindari makanan pedas/asam/keras</li>
+          <li>Manajemen: pelapis mukosa, anestesi topikal, analgesik bertahap</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Xerostomia &amp; Karies Radiasi</h3>
+        <p class="def">Kerusakan kelenjar saliva (dosis ≥30 Gy) menurunkan produksi saliva &lt;5% normal, meningkatkan risiko karies drastis.</p>
+        <ul>
+          <li>Fluoride konsentrasi tinggi (5000 ppm), pilocarpine/cevimeline bila fungsi residual ada</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Osteoradionekrosis (ORN)</h3>
+        <p class="def">Tulang alveolar terekspos akibat kerusakan permanen tulang &amp; pembuluh darah pasca RT (≥60 Gy).</p>
+        <ul>
+          <li>Hindari ekstraksi pasca-RT bila memungkinkan — pertimbangkan perawatan saluran akar</li>
+          <li>Pentoxifylline + tocopherol atau hyperbaric oxygen sebagai pencegahan/terapi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="category" id="onkologi2">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M19 11H5a2 2 0 00-2 2v6a2 2 0 002 2h14a2 2 0 002-2v-6a2 2 0 00-2-2zM7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <div>
+        <h2>Kemoterapi Sitotoksik &amp; MRONJ</h2>
+        <div class="cat-sub">Cytotoxic Chemotherapy · Antiresorptive Therapy</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Sebelum Kemoterapi</h3>
+        <p class="def">Toksisitas kemo terhadap sumsum tulang (imunosupresi) dan mukosa oral menjadi perhatian utama.</p>
+        <ul>
+          <li>Ekstraksi gigi hopeless prognosis idealnya 14 hari (min. 7–10 hari) sebelum mulai kemo</li>
+          <li>Neutropenia berat (ANC&lt;500/µl) → pertimbangkan antibiotik profilaksis bila tindakan tak terhindarkan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Komplikasi Selama Kemoterapi</h3>
+        <p class="def">Mukositis (≈35% pasien), infeksi oportunistik (kandidiasis, HSV), perdarahan gingiva pada platelet rendah.</p>
+        <ul>
+          <li>Jaga oral hygiene; bila sakit, kumur saline/bikarbonat/klorheksidin bebas alkohol</li>
+          <li>Lepas alat ortodontik cekat &amp; protesa lepasan selama neutropenia/trombositopenia</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>MRONJ</h3>
+        <p class="def">Medication-Related Osteonecrosis of the Jaw — tulang rahang terekspos &gt;8 minggu, terkait bisfosfonat IV/RANKL inhibitor (untuk metastasis tulang).</p>
+        <ul>
+          <li>Faktor risiko: durasi terapi, ekstraksi/implan, usia, DM, kortikosteroid</li>
+          <li>Minimalkan trauma jaringan lunak, hindari ekspos tulang bila memungkinkan</li>
+        </ul>
+        <span class="tag warn">Risiko tinggi tindakan invasif</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 3. KARDIOVASKULAR ================= -->
+  <section class="category" id="kardio">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 10-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg></div>
+      <div>
+        <h2>Gangguan Kardiovaskular</h2>
+        <div class="cat-sub">Congenital Heart Disease · IE · Angina · MI · HF · Arrhythmia · Hipertensi</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Endokarditis Infektif &amp; Profilaksis</h3>
+        <p class="def">Bakteremia dari prosedur gigi jarang menyebabkan infeksi jauh, kecuali endokarditis infektif (IE) pada kelompok risiko tinggi.</p>
+        <ul>
+          <li>Profilaksis AB hanya untuk: riwayat IE, PJB sianotik tak terkoreksi, katup/alat prostetik jantung, transplantasi jantung dgn valvulopati</li>
+          <li>Tidak diperlukan untuk pacemaker non-valvular biasa</li>
+        </ul>
+        <span class="tag warn">Lihat Appendix 13.1</span>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Angina &amp; Infark Miokard (MI)</h3>
+        <p class="def">Bedakan angina stabil (elektif boleh) vs tidak stabil (hindari elektif). MI &lt;30 hari: tunda elektif kecuali darurat &amp; konsultasi.</p>
+        <ul>
+          <li>Sediakan nitroglycerin pasien selama tindakan</li>
+          <li>Epinefrin maks 0.04 mg (2 ampul 1:100.000)</li>
+          <li>Appointment singkat, minimalkan stres</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Gagal Jantung (Heart Failure)</h3>
+        <p class="def">Klasifikasi NYHA I–IV berdasar gejala saat aktivitas. HF terkompensasi → tindakan elektif aman.</p>
+        <ul>
+          <li>Posisikan pasien duduk perlahan (hipotensi ortostatik)</li>
+          <li>Tunda tindakan stressful bila dekompensasi (ortopnea, edema)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Aritmia &amp; Alat Implan (Pacemaker/LVAD)</h3>
+        <p class="def">Aritmia mengancam jiwa (VF/VT) butuh CPR &amp; defibrilasi. Pasien atrial fibrilasi sering pakai antikoagulan.</p>
+        <ul>
+          <li>Hindari/kurangi epinefrin pada aritmia tak stabil</li>
+          <li>Alat dental umumnya aman pada jarak ≥20cm dari CIED</li>
+        </ul>
+      </div>
+      <div class="card wide">
+        <h3><span class="dot"></span>Hipertensi (HTN)</h3>
+        <p class="def">Klasifikasi: Normal (&lt;120/80), Elevated (120-129/&lt;80), Stage 1 (130-139/80-89), Stage 2 (≥140/≥90).</p>
+        <ul>
+          <li>Tunda elektif bila SBP&gt;180 atau DBP&gt;110 mmHg sampai terkontrol</li>
+          <li>Pantau tensi sebelum-selama-sesudah tindakan; hati-hati epinefrin pada HTN tak terkontrol</li>
+          <li>NSAID dapat menurunkan efikasi obat antihipertensi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 4. DIABETES ================= -->
+  <section class="category" id="endokrin">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M5 9l7-7 7 7M5 15l7 7 7-7"/></svg></div>
+      <div>
+        <h2>Diabetes Mellitus</h2>
+        <div class="cat-sub">11.6% populasi AS (CDC, 2021)</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Klasifikasi &amp; Diagnosis</h3>
+        <p class="def">Tipe 1 (autoimun, 5-10%), Tipe 2 (resistensi insulin, paling umum), Gestasional.</p>
+        <ul>
+          <li>HbA1C ≥6.5% = DM; 5.7–6.4% = prediabetes</li>
+          <li>Gula darah puasa ≥126 mg/dl = DM</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Hiperglikemia vs Hipoglikemia</h3>
+        <p class="def">Hipoglikemia (&lt;54 mg/dl): kebingungan, gemetar, berkeringat → beri karbohidrat sederhana segera.</p>
+        <ul>
+          <li>Hiperglikemia dapat progres ke ketoasidosis — kenali dini, panggil bantuan medis</li>
+        </ul>
+        <span class="tag warn">Kondisi darurat</span>
+      </div>
+      <div class="card wide">
+        <h3><span class="dot"></span>Pertimbangan Perawatan Gigi</h3>
+        <p class="def">DM terkontrol baik vs buruk menentukan pendekatan manajemen.</p>
+        <ul>
+          <li>DM terkontrol: pastikan makan &amp; obat seperti biasa, sediakan karbohidrat saat tindakan</li>
+          <li>DM tak terkontrol: minimalkan stres, risiko hipoglikemia di klinik, infeksi sulit dikontrol</li>
+          <li>Profilaksis antibiotik hanya direkomendasikan untuk pemasangan implan gigi</li>
+          <li>Xerostomia &amp; penyakit periodontal umum terjadi pada pasien DM</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 5. ALERGI OBAT ================= -->
+  <section class="category" id="alergi">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+      <div>
+        <h2>Alergi Obat</h2>
+        <div class="cat-sub">Drug Allergy — Tipe I–IV</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Klasifikasi Reaksi</h3>
+        <p class="def">Tipe I (IgE, segera — anafilaksis); Tipe II–IV tertunda (jam-minggu).</p>
+        <ul>
+          <li>Reaksi tersering di klinik gigi: Tipe I (penisilin, NSAID, lateks) &amp; Tipe IV</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Alergi Penisilin</h3>
+        <p class="def">Dilaporkan hingga 10% pasien, namun &gt;90% tidak benar-benar IgE-mediated saat dites kulit.</p>
+        <ul>
+          <li>Alergi aminopenisilin → waspadai reaksi silang dengan sefalosporin tertentu</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Anestesi Lokal</h3>
+        <p class="def">Alergi sejati sangat jarang; kebanyakan reaksi adalah efek nonalergi (injeksi intravaskular, overdosis, psikogenik).</p>
+        <ul>
+          <li>Alergi lebih sering pada anestesi golongan ester (benzocaine) dibanding amide (lidocaine)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 6. FUO & HIV ================= -->
+  <section class="category" id="infeksi">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4c0 2-1 3-1 5h-6c0-2-1-3-1-5a4 4 0 014-4zM9 11v2a3 3 0 006 0v-2M9 22l3-5 3 5"/></svg></div>
+      <div>
+        <h2>Fever of Unknown Origin &amp; HIV/AIDS</h2>
+        <div class="cat-sub">FUO · Human Immunodeficiency Virus</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Fever of Unknown Origin (FUO)</h3>
+        <p class="def">Demam ≥3 minggu tanpa etiologi jelas. Sumber gigi sangat jarang pada pasien imunokompeten tanpa gejala oral.</p>
+        <ul>
+          <li>Pemeriksaan oral lengkap + radiografi periapikal untuk eksklusi infeksi odontogenik</li>
+        </ul>
+      </div>
+      <div class="card wide">
+        <h3><span class="dot"></span>HIV/AIDS — Manifestasi Oral</h3>
+        <p class="def">Manifestasi oral umumnya muncul saat CD4+ &lt;300 sel/µl, menandakan progresi penyakit.</p>
+        <ul>
+          <li>Kandidiasis oral (&lt;200 sel/µl): klotrimazol/mikonazol topikal, atau flukonazol oral bila luas</li>
+          <li>Ulkus aftosa rekuren mayor (&lt;100 sel/µl): kortikosteroid topikal</li>
+          <li>Oral hairy leukoplakia (EBV) — tidak perlu terapi, indikator infeksi oportunistik</li>
+          <li>Profilaksis antibiotik HANYA dipertimbangkan bila ANC &lt;500 sel/µl, bukan berdasar CD4+ saja</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 7. HEPAR ================= -->
+  <section class="category" id="hepar">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M4 13c0-5 4-9 9-9s9 4 9 9-4 9-9 9-9-4-9-9z" /><path d="M8 13a4 4 0 008 0"/></svg></div>
+      <div>
+        <h2>Gangguan Hati &amp; Limpa</h2>
+        <div class="cat-sub">Hepatitis A/B/C/D · Liver Failure · Asplenia</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Hepatitis Virus (A–D)</h3>
+        <p class="def">HAV (fekal-oral), HBV/HCV/HDV (darah/cairan tubuh). Sebagian besar kasus akut sembuh sendiri.</p>
+        <ul>
+          <li>Hindari tindakan elektif pada hepatitis akut</li>
+          <li>HBV: vaksinasi tenaga medis wajib; profilaksis pasca-pajanan dalam 24 jam</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Gagal Hati &amp; Transplantasi</h3>
+        <p class="def">Gangguan faktor koagulasi (gangguan perdarahan), hipoglikemia, metabolisme obat terganggu.</p>
+        <ul>
+          <li>Hindari tindakan elektif pada penyakit hati lanjut</li>
+          <li>Pasca-transplan: risiko infeksi tinggi 6 bulan pertama, hindari tindakan pemicu bakteremia</li>
+        </ul>
+        <span class="tag warn">Hati-hati dosis obat</span>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Asplenia</h3>
+        <p class="def">Hilangnya fungsi limpa → rentan infeksi bakteri berkapsul (pneumococcus, dll).</p>
+        <ul>
+          <li>Profilaksis AB tidak rutin diperlukan untuk ekstraksi gigi (sepsis pasca-ekstraksi jarang)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 8. NEURODEVELOPMENTAL ================= -->
+  <section class="category" id="neurodev">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></div>
+      <div>
+        <h2>Gangguan Neurodevelopmental</h2>
+        <div class="cat-sub">ASD · ADHD · Intellectual Disability · Down Syndrome · Fragile X</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Autism Spectrum Disorder (ASD)</h3>
+        <p class="def">3 level keparahan (DSM-5-TR) berdasar kebutuhan dukungan, dari ringan-sangat berat.</p>
+        <ul>
+          <li>Akomodasi: bantuan visual, lingkungan sensori-ramah, desensitisasi bertahap</li>
+          <li>Sedasi/anestesi umum bila diperlukan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>ADHD</h3>
+        <p class="def">Inatensi/hiperaktivitas onset sebelum usia 12 tahun. Stimulan (methylphenidate) jadi terapi lini utama.</p>
+        <ul>
+          <li>Pertimbangan dental serupa dengan ASD</li>
+        </ul>
+      </div>
+      <div class="card wide">
+        <h3><span class="dot"></span>Trisomi 21 (Down Syndrome)</h3>
+        <p class="def">~50% memiliki penyakit jantung kongenital; risiko DM, tiroid, leukemia meningkat signifikan.</p>
+        <ul>
+          <li>Pertimbangkan profilaksis AHA bila ada riwayat PJB</li>
+          <li>Makroglosia, erupsi gigi terlambat, risiko periodontal tinggi → maintenance lebih sering</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 9. NEUROLOGIS ================= -->
+  <section class="category" id="neuro">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M9 18a4 4 0 01-4-4V9a5 5 0 0110 0v8M15 18a3 3 0 003-3"/></svg></div>
+      <div>
+        <h2>Gangguan Neurologis</h2>
+        <div class="cat-sub">CVA · Cerebral Palsy · Dementia · Epilepsy · Parkinson · MG · MS</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Stroke (CVA)</h3>
+        <p class="def">Tanda awal: BE FAST (Balance, Eyes, Face, Arms, Speech, Time). TIA = peringatan stroke mendatang.</p>
+        <ul>
+          <li>Sering pakai antikoagulan — cek INR bila warfarin</li>
+          <li>Kesulitan menjaga oral hygiene → libatkan caregiver</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Cerebral Palsy (CP)</h3>
+        <p class="def">Gangguan motorik akibat kerusakan otak pre/peri/post-natal. Tidak semua pasien CP mengalami disabilitas intelektual.</p>
+        <ul>
+          <li>Risiko aspirasi tinggi — posisikan tegak/semi-tegak, gunakan rubber dam</li>
+          <li>Maloklusi Kelas II &amp; open bite anterior umum terjadi</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Demensia / Alzheimer</h3>
+        <p class="def">Progresif: tahap awal (mandiri) → tahap akhir (perawatan total). Rencana perawatan harus disesuaikan tahap penyakit.</p>
+        <ul>
+          <li>Diskusikan rencana dengan caregiver/wali dengan izin pasien</li>
+          <li>Atasi perilaku tidak kooperatif dengan pendekatan non-farmakologis dulu</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Epilepsi</h3>
+        <p class="def">Kejang berulang spontan tak terprovokasi. Status epileptikus = kejang ≥5 menit, kondisi darurat.</p>
+        <ul>
+          <li>Tindakan elektif hanya bila kejang terkontrol baik</li>
+          <li>Saat kejang: hentikan tindakan, bersihkan mulut, posisi supine, jaga jalan napas</li>
+        </ul>
+        <span class="tag warn">Protokol darurat</span>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Parkinson &amp; Myasthenia Gravis</h3>
+        <p class="def">Parkinson: tremor &amp; rigiditas memengaruhi transfer &amp; pembukaan mulut. MG: kelemahan otot termasuk otot pernapasan.</p>
+        <ul>
+          <li>Jadwalkan tindakan 1–2 jam setelah obat (efek maksimal)</li>
+          <li>MG: gunakan anestesi amide (lidocaine), hindari aminoglikosida</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Multiple Sclerosis (MS)</h3>
+        <p class="def">Penyakit autoimun demielinasi tersering pada dewasa muda (20-40 tahun), pola remisi-relaps.</p>
+        <ul>
+          <li>Neuralgia trigeminal bisa jadi gejala awal</li>
+          <li>Tidak ada hubungan kausal amalgam-mercury dengan MS</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 10. ORTOPEDIK ================= -->
+  <section class="category" id="ortho">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M6 6l4 4M14 14l4 4M9 15l-3 3a2.5 2.5 0 01-3.5-3.5l3-3M15 9l3-3a2.5 2.5 0 00-3.5-3.5l-3 3"/></svg></div>
+      <div>
+        <h2>Gangguan Ortopedik</h2>
+        <div class="cat-sub">Arthritis · Prosthetic Joint · Osteogenesis Imperfecta · Paget's · Osteoporosis</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Artritis (RA &amp; Osteoartritis)</h3>
+        <p class="def">RA: autoimun, kekakuan pagi. Sering pakai DMARDs/kortikosteroid jangka panjang.</p>
+        <ul>
+          <li>Terapi kortikosteroid lama → risiko insufisiensi adrenal, pertimbangkan stress dose</li>
+          <li>Kewaspadaan hiperekstensi leher pada RA berat</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Sendi Prostetik</h3>
+        <p class="def">Tidak ada data mendukung profilaksis antibiotik rutin sebelum tindakan gigi untuk mencegah infeksi sendi prostetik.</p>
+        <ul>
+          <li>Infeksi sendi prostetik hampir selalu bukan dari bakteri oral</li>
+        </ul>
+        <span class="tag ok">AB profilaksis tidak rutin</span>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Osteoporosis/Osteopenia &amp; Paget's</h3>
+        <p class="def">Sering terapi bisfosfonat/RANKL inhibitor/denosumab — meningkatkan risiko MRONJ pada tindakan invasif.</p>
+        <ul>
+          <li>Paget's: ekstraksi sulit karena deposit semental tebal di akar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 11. KEHAMILAN ================= -->
+  <section class="category" id="obgyn">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M9 11c-3 1-5 4-5 8h16c0-4-2-7-5-8"/></svg></div>
+      <div>
+        <h2>Kehamilan</h2>
+        <div class="cat-sub">Pregnancy</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card wide">
+        <h3><span class="dot"></span>Waktu Perawatan per Trimester</h3>
+        <p class="def">Trimester 2 adalah periode paling aman; organogenesis sudah selesai dan ketidaknyamanan fisik belum signifikan.</p>
+        <ul>
+          <li>Trimester 1: hindari tindakan elektif (risiko teratogenik tertinggi)</li>
+          <li>Trimester 3: posisikan miring kiri untuk hindari kompresi vena cava saat supine</li>
+          <li>Radiografi sebaiknya ditunda pasca-persalinan kecuali ada indikasi akut</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Manifestasi Oral</h3>
+        <p class="def">"Pregnancy gingivitis" akibat perubahan hormon; pyogenic granuloma ("tumor kehamilan") biasanya regresi pascapersalinan.</p>
+        <ul>
+          <li>Risiko bayi prematur/BB rendah dari penyakit periodontal tidak terbukti kuat dalam studi terbaru</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 12. PSIKIATRI ================= -->
+  <section class="category" id="psik">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 00-6 15.7V21l3-1.5 3 1.5v-3.3A9 9 0 0012 2z"/></svg></div>
+      <div>
+        <h2>Gangguan Psikiatri</h2>
+        <div class="cat-sub">Psychiatric Disorders</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card wide">
+        <h3><span class="dot"></span>Pertimbangan Umum</h3>
+        <p class="def">Mencakup gangguan kecemasan, mood, makan, personality, dan adiksi. Verifikasi kapasitas pasien memberi consent sebelum tindakan.</p>
+        <ul>
+          <li>Tardive dyskinesia (akibat antipsikotik) dapat mengganggu kestabilan protesa lepasan</li>
+          <li>Hiposalivasi sering terjadi akibat obat psikiatri → risiko karies tinggi</li>
+          <li>Catat jenis &amp; dosis obat secara cermat untuk antisipasi interaksi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 13. RENAL/ADRENAL ================= -->
+  <section class="category" id="renal">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M8 3c-2 2-3 5-3 9 0 5 2 9 4 9s2-3 2-6M16 3c2 2 3 5 3 9 0 5-2 9-4 9s-2-3-2-6"/></svg></div>
+      <div>
+        <h2>Gangguan Ginjal &amp; Adrenal</h2>
+        <div class="cat-sub">Cushing's · Adrenal Insufficiency · AKI · CKD</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Cushing's Syndrome &amp; Insufisiensi Adrenal</h3>
+        <p class="def">Cushing's: kelebihan kortisol kronik. Insufisiensi adrenal: defisiensi kortisol, risiko krisis adrenal saat stres.</p>
+        <ul>
+          <li>Krisis adrenal jarang terjadi di klinik gigi (hanya 6 laporan kasus terpublikasi)</li>
+          <li>Pastikan pasien tetap minum dosis kortikosteroid rutin mereka</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Penyakit Ginjal Kronik (CKD)</h3>
+        <p class="def">GFR &lt;60 ml/min selama ≥3 bulan. Tahap akhir (GFR&lt;15) memunculkan gejala uremia.</p>
+        <ul>
+          <li>Jadwalkan tindakan 6 jam setelah hemodialisis atau di hari non-dialisis</li>
+          <li>Hindari ukur tensi di lengan dengan shunt dialisis</li>
+          <li>Hindari obat nefrotoksik, sesuaikan dosis dengan GFR</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Acute Kidney Injury (AKI)</h3>
+        <p class="def">Penurunan fungsi ginjal mendadak (hari-minggu), umumnya reversibel.</p>
+        <ul>
+          <li>Tunda semua tindakan elektif sampai pasien recovery</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 14. RESPIRASI ================= -->
+  <section class="category" id="respirasi">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v2a4 4 0 11-8 0V6a4 4 0 014-4zM8 14v2a4 4 0 008 0v-2M12 20v2"/></svg></div>
+      <div>
+        <h2>Penyakit Respirasi</h2>
+        <div class="cat-sub">Asma · COPD · Cystic Fibrosis · Tuberkulosis</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Asma</h3>
+        <p class="def">Penyempitan jalan napas episodik &amp; reversibel. Ekstrinsik (alergi, anak-anak) vs Intrinsik (dewasa, lebih berat).</p>
+        <ul>
+          <li>Minta pasien bawa inhaler albuterol setiap kunjungan</li>
+          <li>Hindari NSAID/aspirin (risiko sensitivitas 5%)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>COPD</h3>
+        <p class="def">Bronkitis kronik &amp; emfisema. Klasifikasi GOLD 1-4 berdasar FEV1.</p>
+        <ul>
+          <li>Hindari oksigen aliran tinggi (dapat menekan dorongan napas hipoksik)</li>
+          <li>Hindari sedatif/opioid yang berisiko hipoksia</li>
+        </ul>
+        <span class="tag warn">Hati-hati oksigen</span>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Cystic Fibrosis &amp; Tuberkulosis</h3>
+        <p class="def">CF: pH saliva tinggi → kalkulus lebih banyak, karies lebih rendah. TB aktif: sangat menular.</p>
+        <ul>
+          <li>TB aktif: hindari tindakan elektif, gunakan ruang isolasi &amp; respirator N95 bila terpaksa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <svg viewBox="0 0 600 18"><path d="M0,9 H230 L245,2 L255,16 L265,9 H600" fill="none" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ================= 15. SICKLE CELL, SUBSTANCE, THYROID ================= -->
+  <section class="category" id="hemoglobin">
+    <div class="category-head">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a5 5 0 0110-1 5 5 0 0110 1c0 5.5-7 10-7 10s-3-1.5-6-4"/></svg></div>
+      <div>
+        <h2>Sickle Cell, Penggunaan Zat &amp; Tiroid</h2>
+        <div class="cat-sub">Sickle Cell Anemia · Substance Use Disorders · Thyroid</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3><span class="dot"></span>Sickle Cell Disease</h3>
+        <p class="def">Mutasi HbS menyebabkan sel darah merah berbentuk sabit, memicu krisis vaso-oklusif.</p>
+        <ul>
+          <li>Infeksi/nyeri/stres dapat memicu krisis — fokus pada pencegahan</li>
+          <li>Hindari prilocaine (risiko methemoglobinemia); epinefrin &lt;1:100.000</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Gangguan Penggunaan Zat</h3>
+        <p class="def">Opioid, kokain, kanabis, methamphetamine — masing-masing punya implikasi interaksi obat &amp; oral berbeda.</p>
+        <ul>
+          <li>"Meth mouth": karies ekstensif akibat bruksisme &amp; penurunan saliva</li>
+          <li>Hindari opioid pada pasien dengan riwayat ketergantungan opioid</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Gangguan Penggunaan Alkohol</h3>
+        <p class="def">Berhubungan kuat dengan penyakit hati, hipertensi, kanker oral/esofagus terutama jika dikombinasi tembakau.</p>
+        <ul>
+          <li>Hindari aspirin/NSAID &amp; obat hepatotoksik (parasetamol, metronidazole)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>Gangguan Tiroid</h3>
+        <p class="def">Hipertiroid (Graves'): waspada krisis tirotoksik. Hipotiroid: respons buruk terhadap stres/infeksi.</p>
+        <ul>
+          <li>Hindari tindakan elektif pada tirotoksikosis tak terkontrol</li>
+          <li>Hipotiroid anak (kretinisme): makroglosia, erupsi gigi terlambat</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Disusun oleh <strong>Rafly Ardiyanshah</strong> atas bimbingan <strong>Dr.drg.Rochman Mujayanto, Sp.PM</strong> , dirangkum dari:<br>
+    Lockhart PB, Patton LL, Glick M, Dubin PH (Eds.). <em>Oral Medicine and Medically Complex Patients</em>, 7th Ed. Wiley, 2025. Bab 2, hal. 33–105.</p>
+  </footer>
+
+</div>
+</body>
+</html>
